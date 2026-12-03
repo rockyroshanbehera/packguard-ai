@@ -1,0 +1,12 @@
+{
+ "task": "judge",
+ "key_hint": "R-MKT-02",
+ "provenance": "synthetic-demo",
+ "response": {
+  "status": "PASS",
+  "confidence": 0.9,
+  "evidence_quote": "",
+  "explanation": "No nutrient or health claims were found.",
+  "suggested_fix": "None"
+ }
+}

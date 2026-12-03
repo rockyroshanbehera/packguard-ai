@@ -1,0 +1,7 @@
+{
+  "planted_detected": "6/6",
+  "uncertain_routed_to_review": "2/2",
+  "exact_status_match": "8/8",
+  "clean_false_fails": 0,
+  "clean_verdict": "REVIEW_REQUIRED"
+}

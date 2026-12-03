@@ -1,0 +1,226 @@
+{
+ "elements": [
+  {
+   "text": "Crunchy Munch",
+   "role": "brand",
+   "bbox_px": [
+    80,
+    129,
+    1052,
+    238
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Masala Peanuts",
+   "role": "product_name",
+   "bbox_px": [
+    80,
+    302,
+    667,
+    353
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Roasted. Crunchy. Tasty.",
+   "role": "claim",
+   "bbox_px": [
+    90,
+    463,
+    725,
+    508
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "MRP ₹55 (incl. of all taxes)",
+   "role": "mrp",
+   "bbox_px": [
+    80,
+    1218,
+    747,
+    1257
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Net Qty: 200 g",
+   "role": "net_quantity",
+   "bbox_px": [
+    80,
+    1337,
+    328,
+    1369
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Ingredients",
+   "role": "other",
+   "bbox_px": [
+    1270,
+    95,
+    1465,
+    124
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Peanuts (68%), Gram Flour, Rice Flour, Edible Vegetable Oil, Spices & Condiments, Salt.",
+   "role": "ingredients",
+   "bbox_px": [
+    1270,
+    145,
+    2244,
+    207
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Contains: Peanuts",
+   "role": "allergen",
+   "bbox_px": [
+    1270,
+    242,
+    1578,
+    265
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Nutrition Information (per 100 g)",
+   "role": "nutrition",
+   "bbox_px": [
+    1290,
+    350,
+    1814,
+    377
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Energy   580 kcal",
+   "role": "nutrition",
+   "bbox_px": [
+    1290,
+    415,
+    1516,
+    440
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Protein   24 g",
+   "role": "nutrition",
+   "bbox_px": [
+    1290,
+    471,
+    1464,
+    496
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Carbohydrate   22 g",
+   "role": "nutrition",
+   "bbox_px": [
+    1290,
+    527,
+    1551,
+    552
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Total Fat   44 g",
+   "role": "nutrition",
+   "bbox_px": [
+    1289,
+    583,
+    1480,
+    608
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Mfd. by: GreenLeaf Foods Pvt. Ltd., Plot 21, Industrial Estate, Pune 411019, Maharashtra, India",
+   "role": "address",
+   "bbox_px": [
+    1270,
+    735,
+    2248,
+    793
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Best before 6 months from the date of packaging",
+   "role": "best_before",
+   "bbox_px": [
+    1270,
+    885,
+    1913,
+    910
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Store in a cool and dry place.",
+   "role": "other",
+   "bbox_px": [
+    1270,
+    945,
+    1622,
+    968
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "FSSAI",
+   "role": "other",
+   "bbox_px": [
+    1294,
+    1268,
+    1436,
+    1322
+   ],
+   "uncertain": false
+  },
+  {
+   "text": "Lic. No. 12345678901234",
+   "role": "fssai_license",
+   "bbox_px": [
+    1500,
+    1277,
+    1965,
+    1304
+   ],
+   "uncertain": false
+  }
+ ],
+ "logos": [
+  {
+   "name": "veg_mark",
+   "present": true,
+   "bbox_px": [
+    720,
+    295,
+    784,
+    359
+   ]
+  },
+  {
+   "name": "fssai_logo",
+   "present": true,
+   "bbox_px": [
+    1270,
+    1250,
+    1460,
+    1340
+   ]
+  }
+ ],
+ "claims": [],
+ "uncertain": []
+}

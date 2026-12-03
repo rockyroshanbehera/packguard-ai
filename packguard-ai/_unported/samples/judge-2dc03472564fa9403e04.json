@@ -1,0 +1,12 @@
+{
+ "task": "judge",
+ "key_hint": "R-MKT-01",
+ "provenance": "synthetic-demo",
+ "response": {
+  "status": "FAIL",
+  "confidence": 0.91,
+  "evidence_quote": "100% Natural & Healthiest Snack",
+  "explanation": "The pack claims “100% Natural & Healthiest Snack”, absolute wording that the rulebook only allows with documented substantiation. The approved product info lists no approved claims, so none is documented.",
+  "suggested_fix": "Remove the claim or attach documented substantiation to the approved product info."
+ }
+}

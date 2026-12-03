@@ -1,0 +1,195 @@
+{
+  "dpi": 300,
+  "blocks": [
+    {
+      "id": "b1",
+      "text": "Crunchy Munch",
+      "role": "brand",
+      "bbox": [
+        0.05,
+        0.09,
+        0.37,
+        0.09
+      ],
+      "height_px": 130,
+      "ocr_conf": 96,
+      "fg": "#C94A27",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b2",
+      "text": "Masala Peanuts",
+      "role": "product_name",
+      "bbox": [
+        0.05,
+        0.2,
+        0.3,
+        0.06
+      ],
+      "height_px": 70,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b3",
+      "text": "Net Qty: 250 g",
+      "role": "net_quantity",
+      "bbox": [
+        0.69,
+        0.22,
+        0.14,
+        0.03
+      ],
+      "height_px": 14,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b4",
+      "text": "MRP ₹60 (incl. all taxes)",
+      "role": "mrp",
+      "bbox": [
+        0.68,
+        0.11,
+        0.28,
+        0.05
+      ],
+      "height_px": 40,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b5",
+      "text": "100% Natural & Healthiest Snack",
+      "role": "claim",
+      "bbox": [
+        0.05,
+        0.3,
+        0.47,
+        0.05
+      ],
+      "height_px": 36,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b6",
+      "text": "Good source of energy",
+      "role": "claim",
+      "bbox": [
+        0.05,
+        0.37,
+        0.25,
+        0.04
+      ],
+      "height_px": 30,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b7",
+      "text": "Ingredients: Peanuts (68%), Gram flour, Rice flour, Edible vegetable oil, Spices & condiments, Salt.",
+      "role": "ingredients",
+      "bbox": [
+        0.05,
+        0.51,
+        0.54,
+        0.07
+      ],
+      "height_px": 21,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b8",
+      "text": "Mfd. by GreenLeaf Foods Pvt. Ltd., Plot 21, Industrial Estate, Pune 411019",
+      "role": "address",
+      "bbox": [
+        0.05,
+        0.68,
+        0.58,
+        0.04
+      ],
+      "height_px": 20,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b9",
+      "text": "Best before 6 months from packaging",
+      "role": "best_before",
+      "bbox": [
+        0.05,
+        0.74,
+        0.38,
+        0.04
+      ],
+      "height_px": 22,
+      "ocr_conf": 92,
+      "fg": "#222222",
+      "bg": "#FFF6E5"
+    },
+    {
+      "id": "b10",
+      "text": "Lic. No. 1234567890 1 4",
+      "role": "fssai_license",
+      "bbox": [
+        0.78,
+        0.78,
+        0.2,
+        0.04
+      ],
+      "height_px": 22,
+      "ocr_conf": 41,
+      "fg": "#cfc8bd",
+      "bg": "#e9e5df"
+    }
+  ],
+  "fields": {
+    "product_name": "Masala Peanuts",
+    "qty": 250,
+    "unit": "g",
+    "mrp": 60,
+    "allergen_statement": null
+  },
+  "logos": {
+    "veg_mark": [
+      0.42,
+      0.18,
+      0.04,
+      0.06
+    ],
+    "fssai_logo": [
+      0.68,
+      0.76,
+      0.09,
+      0.07
+    ]
+  },
+  "colors": {
+    "brand": "#C94A27"
+  },
+  "llm": {
+    "R-MKT-01": {
+      "status": "FAIL",
+      "confidence": 0.91,
+      "evidence": "100% Natural & Healthiest Snack",
+      "explanation": "Absolute claims ('100% natural', 'healthiest') are banned without substantiation; approved_claims is empty.",
+      "fix": "Remove the claim or attach documented substantiation."
+    },
+    "R-MKT-02": {
+      "status": "NEEDS_REVIEW",
+      "confidence": 0.6,
+      "evidence": "Good source of energy",
+      "explanation": "A nutrition table exists, but the demo rulebook sets no threshold for this claim.",
+      "fix": "Confirm the energy value supports the claim, or remove it."
+    }
+  }
+}

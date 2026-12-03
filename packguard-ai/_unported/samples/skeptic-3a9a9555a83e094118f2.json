@@ -1,0 +1,9 @@
+{
+ "task": "skeptic",
+ "key_hint": "R-MKT-01",
+ "provenance": "synthetic-demo",
+ "response": {
+  "refuted": false,
+  "reason": "No substantiation appears in approved_claims, so the claim stands."
+ }
+}

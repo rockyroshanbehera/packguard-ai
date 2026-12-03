@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R-QTY-01",
+    "title": "Net quantity on front panel",
+    "severity": "critical",
+    "type": "present",
+    "params": {
+      "role": "net_quantity",
+      "label": "Net quantity"
+    }
+  },
+  {
+    "id": "R-QTY-02",
+    "title": "Net quantity matches approved info",
+    "severity": "critical",
+    "type": "compare",
+    "params": {
+      "role": "net_quantity",
+      "key": "qty"
+    }
+  },
+  {
+    "id": "R-TYP-01",
+    "title": "Net quantity text >= 2.0 mm",
+    "severity": "major",
+    "type": "font",
+    "params": {
+      "role": "net_quantity",
+      "min_mm": 2.0
+    }
+  },
+  {
+    "id": "R-TYP-02",
+    "title": "Mandatory info text >= 1.5 mm",
+    "severity": "major",
+    "type": "font",
+    "params": {
+      "role": "ingredients",
+      "min_mm": 1.5
+    }
+  },
+  {
+    "id": "R-ALG-01",
+    "title": "Allergen declaration",
+    "severity": "critical",
+    "type": "allergen",
+    "params": {}
+  },
+  {
+    "id": "R-LOG-01",
+    "title": "Veg mark shown",
+    "severity": "major",
+    "type": "logo",
+    "params": {
+      "name": "veg_mark"
+    }
+  },
+  {
+    "id": "R-LOG-02",
+    "title": "FSSAI logo shown",
+    "severity": "major",
+    "type": "logo",
+    "params": {
+      "name": "fssai_logo"
+    }
+  },
+  {
+    "id": "R-COL-01",
+    "title": "Brand colour #E4572E (dE <= 6)",
+    "severity": "major",
+    "type": "color",
+    "params": {
+      "hex": "#E4572E",
+      "tol": 6
+    }
+  },
+  {
+    "id": "R-MKT-01",
+    "title": "No unsubstantiated claims",
+    "severity": "critical",
+    "type": "llm",
+    "params": {}
+  },
+  {
+    "id": "R-MKT-02",
+    "title": "Nutrient claims need data",
+    "severity": "minor",
+    "type": "llm",
+    "params": {}
+  },
+  {
+    "id": "R-DAT-01",
+    "title": "MRP matches approved info",
+    "severity": "critical",
+    "type": "compare",
+    "params": {
+      "role": "mrp",
+      "key": "mrp"
+    }
+  },
+  {
+    "id": "R-DAT-02",
+    "title": "Product name matches",
+    "severity": "major",
+    "type": "compare",
+    "params": {
+      "role": "product_name",
+      "key": "name"
+    }
+  },
+  {
+    "id": "R-MFR-01",
+    "title": "Manufacturer name and address",
+    "severity": "major",
+    "type": "present",
+    "params": {
+      "role": "address",
+      "label": "Manufacturer address"
+    }
+  },
+  {
+    "id": "R-DTE-01",
+    "title": "Best-before statement",
+    "severity": "major",
+    "type": "present",
+    "params": {
+      "role": "best_before",
+      "label": "Best-before statement"
+    }
+  },
+  {
+    "id": "R-LEG-01",
+    "title": "Contrast >= 4.5:1",
+    "severity": "minor",
+    "type": "legibility",
+    "params": {
+      "roles": [
+        "ingredients",
+        "address",
+        "fssai_license",
+        "best_before",
+        "net_quantity"
+      ]
+    }
+  }
+]

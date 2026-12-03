@@ -1,0 +1,12 @@
+{
+ "task": "judge",
+ "key_hint": "R-MKT-02",
+ "provenance": "synthetic-demo",
+ "response": {
+  "status": "NEEDS_REVIEW",
+  "confidence": 0.6,
+  "evidence_quote": "Good source of energy",
+  "explanation": "A nutrient claim is made. A nutrition table is present, but whether it supports this wording depends on regulatory thresholds the demo rulebook does not define, so a person should decide.",
+  "suggested_fix": "Confirm the nutrition table supports the claim, or remove it."
+ }
+}

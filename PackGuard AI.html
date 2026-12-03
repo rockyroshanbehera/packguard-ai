@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PackGuard AI</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5f6b7a;--bd:#e1e5ea;--fail:#d92d20;--rev:#d97706;--pass:#16a34a;--fb:#fdecea;--rb:#fff4e0;--pb:#e8f6ee;--ac:#E4572E}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--tx:#e8ebef;--mu:#9aa6b4;--bd:#2d333b;--fb:#3a1f1c;--rb:#3a2c14;--pb:#16301f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 20px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:24px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:2px 0 0}
+.bar{max-width:1200px;margin:8px auto;padding:0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bar select,.bar button,.seg button{font:inherit;padding:6px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.banner{max-width:1160px;margin:8px auto;padding:14px 18px;border-radius:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:#fff}
+.banner b{font-size:20px}.banner .c{margin-left:auto;display:flex;gap:14px;font-weight:600}
+main{max-width:1200px;margin:auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.panel svg{width:100%;height:auto;display:block;border-radius:8px}
+.filters{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.card.FAIL{border-left-color:var(--fail)}.card.NEEDS_REVIEW{border-left-color:var(--rev)}.card.PASS{border-left-color:var(--pass)}
+.card.sel{outline:2px solid var(--ac)}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
+.badge.FAIL{background:var(--fail)}.badge.NEEDS_REVIEW{background:var(--rev)}.badge.PASS{background:var(--pass)}
+.num{background:var(--tx);color:var(--bg);border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;font-weight:700}
+.rid{color:var(--mu);font-size:13px}.sum{font-weight:600;margin:4px 0}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:6px 0}
+.ev div{background:var(--bg);border-radius:6px;padding:6px 8px}.ev small{display:block;color:var(--mu)}
+.q{font-style:italic;color:var(--mu);font-size:13px}
+.conf{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;margin:6px 0}.conf i{display:block;height:100%;background:var(--ac)}
+.why{background:var(--rb);border-radius:6px;padding:6px 8px;font-size:13px;margin:6px 0}
+.det{display:none;margin-top:8px;font-size:14px}.card.sel .det{display:block}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.act button,.chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.act button.on{background:var(--tx);color:var(--bg)}
+.chat{border-top:1px dashed var(--bd);padding-top:8px}.chat .a{background:var(--bg);border-radius:8px;padding:6px 8px;margin:6px 0;font-size:13px}
+.chat input{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;max-height:260px;overflow:auto}
+.note{color:var(--mu);font-size:12px;max-width:1160px;margin:0 auto;padding:0 20px 24px}
+</style></head><body>
+<header><h1>PackGuard <span>AI</span>: Is this packaging artwork ready to launch?</h1>
+<p class="sub">Artwork + rulebook + approved product info → evidence-backed PASS / FAIL / NEEDS REVIEW findings.</p></header>
+<div class="bar">
+<div class="seg" id="mode"><button class="on" data-m="demo">Demo mode (cached)</button><button data-m="live" title="Needs the Python backend + API key">Live AI mode</button></div>
+<div class="seg" id="art"><button class="on" data-a="err">artwork_with_errors</button><button data-a="clean">artwork_clean</button></div>
+<select id="reg"><option>India · FSSAI</option><option>US · FDA (stub)</option></select>
+<button id="rulesBtn">Parsed rules (15)</button><button id="expBtn">Export JSON report</button>
+</div>
+<div id="ban" class="banner"></div>
+<main>
+<section class="panel"><div class="filters" id="flt"></div><div id="img"></div>
+<details><summary>What the AI saw</summary><div id="saw"></div></details>
+<details id="rulesD"><summary>Parsed rules (editable in the full app)</summary><div id="rules"></div></details>
+<details id="expD"><summary>JSON report</summary><pre id="exp"></pre></details></section>
+<section id="list"></section>
+</main>
+<p class="note">Prototype UI in Demo mode: findings are cached sample outputs for the fictional “Crunchy Munch Masala Peanuts” pack. Simplified illustrative rules, not legal advice. Live mode requires the Python/Streamlit backend.</p>
+<script>
+const R=[
+["R-QTY-01","Net quantity on front panel","mandatory_info","critical"],["R-QTY-02","Net quantity matches approved info","data_consistency","critical"],
+["R-TYP-01","Net quantity text ≥ 2.0 mm","typography","major"],["R-TYP-02","Mandatory info text ≥ 1.5 mm","typography","major"],
+["R-ALG-01","Allergen declaration","mandatory_info","critical"],["R-LOG-01","Veg mark near product name","regulatory_logo","major"],
+["R-LOG-02","FSSAI logo + 14-digit licence","regulatory_logo","major"],["R-COL-01","Brand colour #E4572E (ΔE ≤ 6)","color_brand","major"],
+["R-MKT-01","No unsubstantiated claims","marketing_claims","critical"],["R-MKT-02","Nutrient claims need data","marketing_claims","minor"],
+["R-DAT-01","MRP matches approved info","data_consistency","critical"],["R-DAT-02","Product name matches","data_consistency","major"],
+["R-MFR-01","Manufacturer name + address","mandatory_info","major"],["R-DTE-01","Best-before statement","mandatory_info","major"],
+["R-LEG-01","Contrast ≥ 4.5:1","typography","minor"]];
+const F=(id,rule,t,st,sev,cf,sm,ex,exp,obs,q,bb,fix,why,ex2)=>({id,rule,title:t,status:st,sev,conf:cf,summary:sm,explanation:ex,expected:exp,observed:obs,quote:q,bbox:bb,fix,why,by:ex2||"code"});
+const E=[
+F(1,"R-QTY-02","Net quantity matches approved info","FAIL","critical",.98,"Net quantity reads 250 g; approved info says 200 g.","The pack prints 250 g, but the approved sheet states 200 g. Customers would be misled about contents, so this blocks release.","200 g","250 g","Net Qty: 250 g",[555,118,110,16],"Change the printed net quantity to “200 g”."),
+F(2,"R-ALG-01","Allergen declaration","FAIL","critical",.95,"Peanuts in ingredients but no “Contains: Peanuts” statement.","Ingredients list peanuts (a known allergen). Both OCR and the vision model found no allergen statement anywhere on the pack.","Contains: Peanuts","(absent)","—",[40,320,430,24],"Add “Contains: Peanuts” directly below the ingredient list.",null,"code+llm"),
+F(3,"R-TYP-01","Net quantity text ≥ 2.0 mm","FAIL","major",.9,"Net quantity text is about 1.2 mm tall; minimum is 2.0 mm.","Text height is estimated from OCR line height and 300 DPI (px / dpi × 25.4). It is well under the rulebook minimum.","≥ 2.0 mm","≈ 1.2 mm","Net Qty: 250 g",[555,118,110,16],"Increase the net quantity font size to at least 2.0 mm."),
+F(4,"R-COL-01","Brand colour #E4572E (ΔE ≤ 6)","FAIL","major",.88,"Brand name colour is #C94A27 (ΔE ≈ 9.8 from brand colour).","Dominant colour in the brand-name box was sampled and compared in CIELAB. The difference exceeds the tolerance of 6.","#E4572E, ΔE ≤ 6","#C94A27, ΔE 9.8","Crunchy Munch",[40,50,300,50],"Use the exact brand colour #E4572E for the brand name."),
+F(5,"R-MKT-01","No unsubstantiated claims","FAIL","critical",.91,"“100% Natural & Healthiest Snack” is a prohibited claim without substantiation.","The rulebook bans absolute claims such as “100% natural” and “healthiest” unless documented. No substantiation is listed in approved info (approved_claims is empty). The quote was verified against OCR.","No unsubstantiated claims","“100% Natural & Healthiest Snack”","100% Natural & Healthiest Snack",[40,160,380,30],"Remove the claim or attach documented substantiation.",null,"code+llm"),
+F(6,"R-DAT-01","MRP matches approved info","FAIL","critical",.97,"Front panel MRP is ₹60; approved MRP is ₹55.","Printed price differs from the approved sheet.","₹55","₹60","MRP ₹60 (incl. all taxes)",[540,60,220,30],"Correct the MRP to ₹55."),
+F(7,"R-LOG-02","FSSAI licence number legible","NEEDS_REVIEW","major",.55,"Licence number is blurry and low-contrast; OCR cannot read it reliably.","The FSSAI logo is present, but the 14-digit number has contrast of about 1.5:1 and low OCR confidence. We cannot say it is wrong, only that we cannot read it.","14-digit licence 12345678901234","Unreadable (partial: “1234567890 1 4”)","Lic. No. 1234567890 1 4",[620,422,150,22],"Print the licence number in a darker colour and re-check.","OCR confidence is 41 (<60) and contrast is below 4.5:1, so a FAIL would risk a false alarm.","code+llm"),
+F(8,"R-MKT-02","Nutrient claims need data","NEEDS_REVIEW","minor",.6,"“Good source of energy” may need a nutrition basis.","A nutrition table is present, but whether it supports this claim depends on regulatory thresholds the demo rulebook does not define.","Supporting nutrition data","Nutrition table present; threshold unclear","Good source of energy",[40,200,200,22],"Confirm the energy value supports the claim or remove it.","The rule says to flag unclear nutrient claims for a human, not to fail them.","llm"),
+F(9,"R-LOG-01","Veg mark near product name","PASS","major",.96,"Green veg mark found next to the product name.","Vegetarian product with a veg mark detected beside the name.","Veg mark present","Present","(logo)",[340,95,36,36],"None"),
+F(10,"R-LOG-02","FSSAI logo present","PASS","major",.9,"FSSAI logo detected.","Logo found at bottom of the back panel.","FSSAI logo","Present","(logo)",[540,410,70,40],"None"),
+F(11,"R-DAT-02","Product name matches","PASS","major",.97,"“Masala Peanuts” matches the approved name.","Exact string match after normalisation.","Masala Peanuts","Masala Peanuts","Masala Peanuts",[40,108,230,30],"None"),
+F(12,"R-MFR-01","Manufacturer name + address","PASS","major",.95,"GreenLeaf Foods Pvt. Ltd. with address found.","Name and address present and match approved info.","GreenLeaf Foods Pvt. Ltd., address","Present","Mfd. by GreenLeaf Foods Pvt. Ltd., Plot 21…",[40,365,470,20],"None"),
+F(13,"R-DTE-01","Best-before statement","PASS","major",.96,"“Best before 6 months from packaging” found.","A best-before statement is present.","Best before / Use by","Present","Best before 6 months from packaging",[40,395,300,20],"None"),
+F(14,"R-TYP-02","Mandatory info text ≥ 1.5 mm","PASS","major",.82,"Ingredients and address are ≈ 1.8 mm tall.","Estimated from OCR height at 300 DPI.","≥ 1.5 mm","≈ 1.8 mm","Ingredients: Peanuts (68%)…",[40,275,430,36],"None")];
+const fixes={1:["PASS","Net quantity reads 200 g, matching approved info.","200 g","Net Qty: 200 g"],2:["PASS","“Contains: Peanuts” statement present.","Contains: Peanuts","Contains: Peanuts"],3:["PASS","Net quantity text is about 2.4 mm tall.","≥ 2.0 mm","≈ 2.4 mm"],4:["PASS","Brand colour #E4572E matches (ΔE 0.8).","#E4572E, ΔE ≤ 6","#E4572E, ΔE 0.8"],5:["PASS","No prohibited claims found.","No unsubstantiated claims","None"],6:["PASS","MRP ₹55 matches approved info.","₹55","₹55"],7:["PASS","FSSAI licence number legible and 14 digits.","14-digit licence","12345678901234"]};
+const S={mode:"demo",art:"err",sel:null,show:{FAIL:1,NEEDS_REVIEW:1,PASS:1},dec:{},chat:{}};
+const $=s=>document.querySelector(s);
+function data(){return E.map(f=>{if(S.art==="clean"&&fixes[f.id]){const x=fixes[f.id];return{...f,status:x[0],summary:x[1],expected:x[2],observed:x[3],quote:x[3],why:null,conf:.95,fix:"None"}}return f})}
+function verdict(d){if(d.some(f=>f.status==="FAIL"&&f.sev!=="minor"))return["NOT READY","var(--fail)"];if(d.some(f=>f.status==="NEEDS_REVIEW"))return["REVIEW REQUIRED","var(--rev)"];return["READY","var(--pass)"]}
+const col=s=>({FAIL:"#d92d20",NEEDS_REVIEW:"#d97706",PASS:"#16a34a"}[s]);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function svg(d){const e=S.art==="err";let s=`<svg viewBox="0 0 800 540" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif"><defs><filter id="bl"><feGaussianBlur stdDeviation="1.1"/></filter></defs><rect width="800" height="540" fill="#FFF6E5"/><rect x="0" y="0" width="800" height="250" fill="#FFE9C7"/>
+<text x="40" y="90" font-size="44" font-weight="800" fill="${e?"#C94A27":"#E4572E"}">Crunchy Munch</text><text x="40" y="132" font-size="26" font-weight="700" fill="#5a3a1a">Masala Peanuts</text>
+<rect x="342" y="97" width="32" height="32" fill="none" stroke="#1a7f37" stroke-width="3"/><circle cx="358" cy="113" r="9" fill="#1a7f37"/>
+<rect x="40" y="160" width="380" height="30" rx="15" fill="#E4572E" opacity=".15"/><text x="52" y="182" font-size="19" font-weight="700" fill="#5a3a1a">${e?"100% Natural &amp; Healthiest Snack":"Crunchy, Roasted &amp; Tasty"}</text>
+<text x="40" y="216" font-size="16" fill="#5a3a1a">Good source of energy</text>
+<text x="545" y="82" font-size="22" font-weight="700" fill="#222">MRP ₹${e?60:55} (incl. all taxes)</text>
+<text x="560" y="131" font-size="${e?10:15}" fill="#222">Net Qty: ${e?250:200} g</text>
+<text x="40" y="262" font-size="14" font-weight="700" fill="#5a3a1a">Back panel</text>
+<text x="40" y="294" font-size="12" fill="#222">Ingredients: Peanuts (68%), Gram flour, Rice flour, Edible vegetable oil,</text><text x="40" y="308" font-size="12" fill="#222">Spices &amp; condiments, Salt.</text>
+${e?"":'<text x="40" y="338" font-size="12" font-weight="700" fill="#222">Contains: Peanuts</text>'}
+<rect x="500" y="262" width="260" height="120" fill="#fff" stroke="#999"/><text x="510" y="280" font-size="12" font-weight="700">Nutrition Information (per 100 g)</text>${[["Energy","580 kcal"],["Protein","24 g"],["Carbohydrate","22 g"],["Fat","44 g"]].map((r,i)=>`<text x="510" y="${304+i*20}" font-size="12">${r[0]}</text><text x="680" y="${304+i*20}" font-size="12">${r[1]}</text>`).join("")}
+<text x="40" y="380" font-size="11" fill="#222">Mfd. by GreenLeaf Foods Pvt. Ltd., Plot 21, Industrial Estate, Pune 411019</text><text x="40" y="410" font-size="12" fill="#222">Best before 6 months from packaging</text>
+<rect x="540" y="410" width="70" height="40" fill="#1b5e20"/><text x="548" y="436" font-size="15" font-weight="800" fill="#fff">FSSAI</text>
+<text x="620" y="438" font-size="14" fill="${e?"#cfc8bd":"#222"}" ${e?'filter="url(#bl)"':""}>Lic. No. 1234567890 1 4</text></svg>`;
+let b="";d.filter(f=>S.show[f.status]&&(S.sel?f.id===S.sel:true)||S.show[f.status]&&!S.sel).forEach(f=>{const[x,y,w,h]=f.bbox,c=col(f.status),sel=f.id===S.sel,ab=f.quote==="—";b+=`<g style="cursor:pointer" onclick="pick(${f.id})"><rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="4" fill="${c}" fill-opacity="${sel?.18:.06}" stroke="${c}" stroke-width="${sel?3.5:1.8}" ${ab?'stroke-dasharray="5 4"':""}/><circle cx="${x-3}" cy="${y-3}" r="10" fill="${c}"/><text x="${x-3}" y="${y+1}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${f.id}</text></g>`});
+return s.replace("</svg>",b+"</svg>")}
+function card(f){const o=S.dec[f.id],ch=S.chat[f.id]||[];
+const sq=["Why is this "+(f.status==="PASS"?"a pass":f.status==="FAIL"?"a fail":"needs review")+"?","What would fix it?","Which rule applies?"];
+return`<div class="card ${f.status} ${f.id===S.sel?"sel":""}" onclick="pick(${f.id})"><div class="hd"><span class="num">${f.id}</span><span class="badge ${f.status}">${f.status.replace("_"," ")}</span><span class="rid">${f.rule} · ${f.title}</span></div>
+<div class="sum">${esc(f.summary)}</div><div class="conf" title="confidence"><i style="width:${f.conf*100}%"></i></div>
+<div class="det" onclick="event.stopPropagation()"><div class="ev"><div><small>Expected</small>${esc(f.expected)}</div><div><small>Observed</small>${esc(f.observed)}</div></div>
+<div class="q">Evidence: “${esc(f.quote)}” · confidence ${Math.round(f.conf*100)}% · checked by ${f.by}</div>
+${f.why?`<div class="why"><b>Why not a definite fail?</b> ${esc(f.why)}</div>`:""}<p>${esc(f.explanation)}</p>${f.status!=="PASS"?`<p><b>Suggested fix:</b> ${esc(f.fix)}</p>`:""}
+<div class="act">${["Accept","Dismiss","Escalate"].map(a=>`<button class="${o===a?"on":""}" onclick="dec(${f.id},'${a}')">${a}</button>`).join("")}</div>
+<div class="chat"><b>Ask about this finding</b><div>${sq.map(q=>`<button class="chip" onclick="ask(${f.id},'${q}')">${q}</button>`).join(" ")}</div>${ch.map(m=>`<div class="a"><b>${m[0]}:</b> ${esc(m[1])}</div>`).join("")}
+<input placeholder="Type a question and press Enter" onkeydown="if(event.key==='Enter'&&this.value){ask(${f.id},this.value)}"></div></div></div>`}
+function answer(f,q){const r=R.find(x=>x[0]===f.rule);q=q.toLowerCase();
+if(/fix|how|change/.test(q))return f.status==="PASS"?"Nothing to fix here. The check passed.":f.fix+" ("+f.rule+")";
+if(/rule/.test(q))return f.rule+": "+r[1]+" (severity "+r[3]+", category "+r[2]+").";
+if(/why|what/.test(q))return f.explanation+(f.why?" "+f.why:"")+" Rule "+f.rule+".";
+return "I’m not sure from the evidence I have. The finding is based on “"+f.quote+"” under "+f.rule+". Escalate it for a human decision."}
+function ask(id,q){const f=data().find(x=>x.id===id);(S.chat[id]=S.chat[id]||[]).push(["You",q],["PackGuard",answer(f,q)]);S.sel=id;render()}
+function dec(id,a){S.dec[id]=S.dec[id]===a?null:a;render()}
+function pick(id){S.sel=S.sel===id?null:id;render()}
+function render(){const d=data(),v=verdict(d),n=s=>d.filter(f=>f.status===s).length;
+$("#ban").style.background=v[1];$("#ban").innerHTML=`<b>${v[0]}</b><span>${S.art==="err"?"artwork_with_errors.png":"artwork_clean.png"} · ${S.mode==="demo"?"Demo mode (cached)":"Live mode"}</span><div class="c"><span>❌ ${n("FAIL")} Fail</span><span>⚠️ ${n("NEEDS_REVIEW")} Review</span><span>✅ ${n("PASS")} Pass</span></div>`;
+$("#flt").innerHTML=["FAIL","NEEDS_REVIEW","PASS"].map(s=>`<label><input type="checkbox" ${S.show[s]?"checked":""} onchange="S.show['${s}']=this.checked?1:0;render()"> <span style="color:${col(s)}">■</span> ${s.replace("_"," ")}</label>`).join("");
+$("#img").innerHTML=svg(d);
+const o={FAIL:0,NEEDS_REVIEW:1,PASS:2};$("#list").innerHTML=[...d].sort((a,b)=>o[a.status]-o[b.status]).filter(f=>S.show[f.status]).map(card).join("");
+$("#saw").innerHTML=`<table><tr><th>Field</th><th>Extracted</th></tr><tr><td>product_name</td><td>Masala Peanuts</td></tr><tr><td>net_quantity</td><td>${S.art==="err"?"250 g":"200 g"}</td></tr><tr><td>mrp</td><td>₹${S.art==="err"?60:55}</td></tr><tr><td>logos</td><td>veg_mark ✓, fssai_logo ✓, recycle_mark ✗</td></tr><tr><td>claims</td><td>${S.art==="err"?"100% Natural &amp; Healthiest Snack; ":""}Good source of energy</td></tr><tr><td>brand colour</td><td>${S.art==="err"?"#C94A27":"#E4572E"}</td></tr></table><p class="q">OCR boxes (Tesseract) supply the coordinates; the vision LLM only classifies text.</p>`;
+$("#rules").innerHTML="<table><tr><th>ID</th><th>Title</th><th>Category</th><th>Severity</th></tr>"+R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")+"</table>";
+$("#exp").textContent=JSON.stringify({artwork:S.art==="err"?"artwork_with_errors.png":"artwork_clean.png",verdict:v[0],findings:d.map(f=>({id:f.id,rule_id:f.rule,status:f.status,confidence:f.conf,summary:f.summary,expected:f.expected,observed:f.observed,evidence:f.quote,reviewer_decision:S.dec[f.id]||null}))},null,2)}
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{if(b.dataset.m==="live"){alert("Live AI mode needs the Python backend and an API key. This hosted prototype runs Demo mode.");return}S.mode="demo";render()});
+document.querySelectorAll("#art button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#art button").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.art=b.dataset.a;S.sel=null;S.dec={};S.chat={};render()});
+$("#rulesBtn").onclick=()=>{$("#rulesD").open=true;$("#rulesD").scrollIntoView()};$("#expBtn").onclick=()=>{$("#expD").open=true;$("#expD").scrollIntoView()};
+render();
+</script></body></html>

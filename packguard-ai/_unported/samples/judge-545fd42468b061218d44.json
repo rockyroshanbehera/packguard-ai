@@ -1,0 +1,12 @@
+{
+ "task": "judge",
+ "key_hint": "R-MKT-01",
+ "provenance": "synthetic-demo",
+ "response": {
+  "status": "PASS",
+  "confidence": 0.9,
+  "evidence_quote": "",
+  "explanation": "No absolute or unsubstantiated claims were found on the pack.",
+  "suggested_fix": "None"
+ }
+}

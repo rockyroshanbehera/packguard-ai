@@ -1,0 +1,19 @@
+{
+  "product_name": "Masala Peanuts",
+  "net_quantity": {
+    "value": 200,
+    "unit": "g"
+  },
+  "mrp": {
+    "value": 55,
+    "currency": "INR"
+  },
+  "allergens": [
+    "peanuts"
+  ],
+  "fssai_license": "12345678901234",
+  "brand_hex": "#E4572E",
+  "approved_claims": [],
+  "country": "IN",
+  "diet": "vegetarian"
+}
